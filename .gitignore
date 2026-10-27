@@ -1,0 +1,25 @@
+# Runtime data
+data/
+config/*.db
+config/*.log
+config/plugins/
+config/logs/
+config/bots/*
+!config/bots/default/
+
+# Local overrides
+.env
+.env.local
+
+# Web panel
+panel/node_modules/
+panel/dist/
+
+# Editor / tooling
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/launch.json
+.claude/
