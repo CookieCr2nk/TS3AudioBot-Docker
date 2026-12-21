@@ -18,6 +18,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Breaking:** the panel no longer converts a database with the migration history from before `001_schema` (release 1.0 and the images right after it, with rows such as `001_baseline`). Startup now stops with a message. Run an older panel image once to convert such a database, or back it up and start with an empty one. Databases that already show `001_schema` are not affected
 
 ### Changed
+- Add bot and Add instance are labelled buttons instead of a bare plus sign. On Connection, the commander button for the saved state is disabled, so only the change you can make is clickable
 - Connection loads faster: the whisper list and the server tree are read together with the other bot reads instead of after them. While a page loads it shows placeholder cards instead of an empty white area
 - The panel has a new logo: a bot with headphones
 - On phones, tables show each row as a card with the column names, so nothing hides behind the row buttons
