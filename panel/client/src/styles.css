@@ -421,7 +421,6 @@ td.owner { white-space: nowrap; }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--side-text); }
 .sidebar .btn-ghost { color: var(--side-text); justify-content: flex-start; padding: 0.5rem 0.75rem; font-weight: 400; }
 .sidebar .btn-ghost:hover { background: var(--side-hover); color: var(--on-dark); }
-.btn-plus { min-width: 40px; font-size: 1.25rem; line-height: 1; padding-inline: 0.6rem; }
 .inline { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 .transport { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .segmented { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); overflow: hidden; }
