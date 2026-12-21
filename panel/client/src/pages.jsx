@@ -135,7 +135,7 @@ export function AddBot({ instanceId = "" }) {
   }, [open]);
 
   if (!open) {
-    return <button className="btn btn-plus" type="button" aria-label={t("Add bot")} onClick={() => { setError(""); setOpen(true); }}>+</button>;
+    return <button className="btn btn-primary" type="button" onClick={() => { setError(""); setOpen(true); }}>{t("Add bot")}</button>;
   }
   return (
     <div className="add-pop">
@@ -179,7 +179,7 @@ function AddInstance() {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   if (!open) {
-    return <button className="btn btn-plus" type="button" aria-label={t("Add instance")} onClick={() => { setError(""); setOpen(true); }}>+</button>;
+    return <button className="btn btn-primary" type="button" onClick={() => { setError(""); setOpen(true); }}>{t("Add instance")}</button>;
   }
   return (
     <div className="add-pop">
@@ -1615,8 +1615,9 @@ export function Connection() {
           <div><dt>{t("Right now")}</dt><dd>{data?.commander == null ? t("Unknown") : data.commander ? t("On") : t("Off")}{rowError(data?.commanderError)}</dd></div>
         </dl>
         <div className="card-foot">
-          <button className="btn btn-primary" type="button" onClick={() => act({ op: "commander", mode: "on" }).then((result) => { if (kept(result)) reload(); })}>{t("Turn on")}</button>
-          <button className="btn" type="button" onClick={() => act({ op: "commander", mode: "off" }).then((result) => { if (kept(result)) reload(); })}>{t("Turn off")}</button>
+          {/* The button for the saved state is disabled, and the other one is the primary action. */}
+          <button className={data?.commanderSaved === true ? "btn" : "btn btn-primary"} type="button" disabled={data?.commanderSaved === true} onClick={() => act({ op: "commander", mode: "on" }).then((result) => { if (kept(result)) reload(); })}>{t("Turn on")}</button>
+          <button className={data?.commanderSaved === false ? "btn" : "btn btn-primary"} type="button" disabled={data?.commanderSaved === false} onClick={() => act({ op: "commander", mode: "off" }).then((result) => { if (kept(result)) reload(); })}>{t("Turn off")}</button>
         </div>
       </section>
       </div>
