@@ -4,6 +4,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.1] - 2026-12-21
+
 ### Security
 - Stream, radio, and startup addresses can no longer point at the bot API. `localhost`, `127.x`, `::1`, port 58913, and the host of every registered instance are refused, because the bot would fetch them with full API rights
 - The song source, title, and queue on Playback and in the player bar no longer show the user name and password of a saved station. Every shown address also hides the values of query parameters such as `token`, `key`, or `password`
