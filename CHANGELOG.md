@@ -20,6 +20,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 - Connection loads faster: the whisper list and the server tree are read together with the other bot reads instead of after them. While a page loads it shows placeholder cards instead of an empty white area
 - The panel has a new logo: a bot with headphones
+- The panel has a new look: a light rack-style sidebar, one readout strip on the overview instead of three cards, status shown as a lamp with its word instead of a coloured chip, and the Archivo font served from the panel itself. Labels are no longer in capitals
 - On phones, tables show each row as a card with the column names, so nothing hides behind the row buttons
 - Playback and the player bar disable seek, stop, clear, jump, and the player buttons while the bot cannot be reached or is not on a server, and say why. The search field says what to type, and the sources are named YouTube, SoundCloud, Twitch, and Media file
 - Connection names an unreachable bot API once in the server card instead of on every row
