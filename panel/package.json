@@ -18,7 +18,7 @@
     "cookie-parser": "^1.4.7",
     "express": "^4.21.2",
     "helmet": "^8.1.0",
-    "mysql2": "^3.14.1"
+    "mysql2": "^3.25.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.5.2",
