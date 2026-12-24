@@ -68,11 +68,29 @@ jobs:
           tags: |
             type=raw,value=main,enable=${{ github.ref == 'refs/heads/main' }}
             type=raw,value=develop,enable=${{ github.ref == 'refs/heads/develop' }}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
             type=sha,format=short
 
       # On pull requests we build a single-arch image and load it locally so it
       # can be scanned without pushing. On main and develop we build all
       # platforms and push. main is published as :main, develop as :develop.
+      # The build cache would otherwise keep an old upstream clone and an old
+      # yt-dlp forever. Resolve the develop commit and a weekly key here.
+      - name: Resolve bot commit and cache week
+        id: pins
+        env:
+          BOT_REF: ${{ env.BOT_REF }}
+        run: |
+          set -euo pipefail
+          sha="$(git ls-remote https://github.com/Splamy/TS3AudioBot.git "refs/heads/${BOT_REF}" | awk 'NR==1 {print $1}')"
+          case "${sha}" in
+            [0-9a-f]*) ;;
+            *) echo "could not resolve ${BOT_REF}"; exit 1 ;;
+          esac
+          echo "bot_commit=${sha}" >> "$GITHUB_OUTPUT"
+          echo "cache_week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
       - name: Build Docker image
         id: build
         uses: docker/build-push-action@v6
@@ -85,6 +103,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             BOT_REF=${{ env.BOT_REF }}
+            BOT_COMMIT=${{ steps.pins.outputs.bot_commit }}
+            CACHE_WEEK=${{ steps.pins.outputs.cache_week }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           provenance: ${{ github.event_name != 'pull_request' }}
@@ -237,6 +257,8 @@ jobs:
           tags: |
             type=raw,value=main,enable=${{ github.ref == 'refs/heads/main' }}
             type=raw,value=develop,enable=${{ github.ref == 'refs/heads/develop' }}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
             type=sha,format=short
 
       - name: Build panel image
