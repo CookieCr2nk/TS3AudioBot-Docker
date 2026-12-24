@@ -15,6 +15,9 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates curl git unzip && \
     rm -rf /var/lib/apt/lists/*
 
+# CI passes a new CACHE_WEEK each week so these layers refresh instead of staying cached.
+ARG CACHE_WEEK=none
+
 # arm/v7 yt-dlp is an onedir zip, so _internal has to sit next to the binary.
 # This stage is the build machine. Do not run the target binary here.
 RUN mkdir -p /opt/yt-dlp && \
@@ -39,6 +42,8 @@ RUN mkdir -p /opt/yt-dlp && \
     test -s /opt/yt-dlp/yt-dlp && \
     ln -s /opt/yt-dlp/yt-dlp /usr/local/bin/yt-dlp
 
+# CI passes the develop commit it resolved, so a new upstream commit rebuilds this layer.
+ARG BOT_COMMIT=unknown
 # Upstream develop has no release build. The README builds net10.0 from a full clone.
 WORKDIR /src
 RUN git clone --recurse-submodules --shallow-submodules --depth 1 --branch "$BOT_REF" \
@@ -64,6 +69,7 @@ ENV XDG_CACHE_HOME=/tmp/.cache \
     HOME=/tmp
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+ARG CACHE_WEEK=none
 # libopus0 ships libopus.so.0. The bot imports libopus.so.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates curl ffmpeg libopus0 && \
