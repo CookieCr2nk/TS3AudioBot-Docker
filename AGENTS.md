@@ -26,7 +26,7 @@ Images: `ghcr.io/cookiecr2nk/ts3audiobot-docker:${IMAGE_TAG:-main}` and `ghcr.io
 
 ## Bot image
 
-The bot is built in the image from the latest `develop` commit of Splamy/TS3AudioBot. Upstream does not publish that build. The README command is `dotnet build --framework net10.0 --configuration Release TS3AudioBot`, and the process is `dotnet TS3AudioBot.dll`. Do not break these limits:
+The bot is built in the image from the latest `develop` commit of Splamy/TS3AudioBot. CI resolves that commit with `git ls-remote` and passes it as `BOT_COMMIT`, so a new upstream commit rebuilds the clone layer. `CACHE_WEEK` refreshes yt-dlp each ISO week. Upstream does not publish that build. The README command is `dotnet build --framework net10.0 --configuration Release TS3AudioBot`, and the process is `dotnet TS3AudioBot.dll`. Do not break these limits:
 
 - `/tmp` is a tmpfs of 256 MiB with `exec`. The root filesystem is read-only, so temporary files go there.
 - The runtime stage is `mcr.microsoft.com/dotnet/runtime:10.0` (Ubuntu 24.04). The builder is `mcr.microsoft.com/dotnet/sdk:10.0`. Do not set invariant globalization. Do not go back to the 0.12 single-file tarball. That binary is .NET Core 3.1 and exits when it cannot load the host ICU.

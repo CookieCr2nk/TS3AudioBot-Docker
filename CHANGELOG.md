@@ -7,6 +7,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 - Pushing a `v<major>.<minor>.<patch>` tag publishes the bot and panel images as `:<version>` and `:<major>.<minor>`, next to the existing `:main`, `:develop` and `sha-` tags
 - The panel's npm dependencies are updated within their current version ranges
+- Image builds resolve the TS3AudioBot develop commit on every run and refresh yt-dlp and the builder layers weekly. Before, a cached layer could keep an old bot build or yt-dlp
 
 ## [1.1] - 2026-12-21
 
