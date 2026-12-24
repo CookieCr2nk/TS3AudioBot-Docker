@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- Pushing a `v<major>.<minor>.<patch>` tag publishes the bot and panel images as `:<version>` and `:<major>.<minor>`, next to the existing `:main`, `:develop` and `sha-` tags
+- The panel's npm dependencies are updated within their current version ranges
+
 ## [1.1] - 2026-12-21
 
 ### Security
