@@ -210,7 +210,7 @@ An administrator registers each container as an instance and can give it an owne
 
 ## For developers
 
-Rules for code changes, including for AI agents, are in [`AGENTS.md`](AGENTS.md) and [`panel/AGENTS.md`](panel/AGENTS.md). `CLAUDE.md`, `.cursor/rules/project.mdc`, and `.grok/rules/start.md` point there.
+Rules for code changes, including for AI agents, are in [`AGENTS.md`](AGENTS.md) and [`panel/AGENTS.md`](panel/AGENTS.md). `CLAUDE.md` points there.
 
 **Images.** Published to GHCR as `ghcr.io/cookiecr2nk/ts3audiobot-docker` and `ghcr.io/cookiecr2nk/ts3audiobot-docker-panel`, tagged `:main` from `main` and `:develop` from `develop`. To build them yourself:
 

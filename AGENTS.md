@@ -61,7 +61,7 @@ An API token in the panel is required only when the bot sits outside this networ
 
 ## Agent setup
 
-`CLAUDE.md`, `.cursor/rules/project.mdc`, and `.grok/rules/start.md` only point to this file. Put rules here or in `panel/AGENTS.md`, not in those files.
+`CLAUDE.md` only points to this file. Put rules here or in `panel/AGENTS.md`, not in that file.
 
 `.claude/settings.json` holds shared Claude Code settings (model choices). It holds no rules. Other files under `.claude/` stay ignored.
 
